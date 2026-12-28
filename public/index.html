@@ -1,0 +1,57 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="actions.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+</head>
+<body>
+
+    <h2>Kanban Board</h2>
+
+    <!-- Form to add products -->
+    <form id="productForm">
+        <input type="text" id="name" placeholder="Task Name" required>
+        <input type="number" id="price" step="0.01" placeholder="Status" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <div class="container">
+        <div id="TODO" class="target">
+            <span class="Title">To Dos</span>
+            <div draggable="true" class="item">19 - Take out the cans</div>
+            <div draggable="true" class="item">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dignissimos doloremque similique voluptas</div>
+        </div>
+        <div id="DOING" class="target">
+            <span class="Title">Doing</span>
+            <div draggable="true" class="item">Wash your face</div>
+            <div draggable="true" class="item">Take out the paper</div>
+        </div>
+        <div id="DONE" class="target">
+            <span class="Title">Done</span>
+            <div draggable="true" class="item">Comb your hair</div>
+            <div draggable="true" class="item">Take out the garbage</div>
+        </div>
+    </div>
+    <br><br>
+    <!-- Table to show inventory -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="productTableBody">
+            <!-- Dynamic content goes here -->
+        </tbody>
+    </table>
+   
+</body>
+</html>
