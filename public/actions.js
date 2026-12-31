@@ -1,62 +1,106 @@
 const form = document.getElementById('productForm');
-const tableBody = document.getElementById('productTableBody');
 
 // Fetch and display products
 async function loadProducts() {
-    tableBody.innerHTML = '';
-    const response = await fetch('/api/products');
+
+    const response = await fetch('/tasks');
     const result = await response.json();
 
-    result.data.forEach(product => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-                <td>${product.id}</td>
-                <td>${product.name}</td>
-                <td>$${product.price.toFixed(2)}</td>
-                <td><button class="delete-btn" onclick="deleteProduct(${product.id})">Delete</button></td>
-            `;
-        tableBody.appendChild(row);
+    const todoBody = document.getElementById('TODO');
+    const doingBody = document.getElementById('DOING');
+    const doneBody = document.getElementById('DONE');
+
+    const todos = result.data.filter(todo => todo.taskStatus === 'To Dos');
+    todoBody.innerHTML = '<span>To Dos</span>';
+
+    todos.forEach(task => {
+        const item = document.createElement('div');
+        item.textContent = task.taskName;
+        item.setAttribute('draggable', 'true');
+        item.classList.add('item');
+
+        todoBody.appendChild(item);
     });
+
+    const doings = result.data.filter(todo => todo.taskStatus === 'Doing');
+    doingBody.innerHTML = '<span>Doing</span>';
+
+    doings.forEach(task => {
+        const item = document.createElement('div');
+        item.textContent = task.taskName;
+        item.setAttribute('draggable', 'true');
+        item.classList.add('item');
+
+        doingBody.appendChild(item);
+
+    });
+
+    const done = result.data.filter(todo => todo.taskStatus === 'Done');
+    doneBody.innerHTML = '<span>Done</span>';
+
+    done.forEach(task => {
+        const item = document.createElement('div');
+        item.textContent = task.taskName;
+        item.setAttribute('draggable', 'true');
+        item.classList.add('item');
+
+        doneBody.appendChild(item);
+    });
+
+    addEventListeners();
 }
 
 // Add a new product
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('name').value;
-    const price = document.getElementById('price').value;
+    const taskName = document.getElementById('taskName').value;
+    const taskStatus = document.getElementById('taskStatus').value;
+    const taskDetails = document.getElementById('taskDetails').value;
 
-    await fetch('/api/products', {
+    await fetch('/tasks', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, price })
+        body: JSON.stringify({ taskName, taskStatus, taskDetails })
     });
 
     form.reset();
     loadProducts();
 });
 
+
+
 // Delete a product
 async function deleteProduct(id) {
-    await fetch(`/api/products/${id}`, { method: 'DELETE' });
+    await fetch(`/tasks/${id}`, { method: 'DELETE' });
     loadProducts();
 }
 
+// Initial load on page view
+async function listTasks() {
+    await loadProducts();
+}
+
+listTasks();
+
 // *** Start Drag n Drop
-const taskItems = document.querySelectorAll('.item');
-const taskTarget = document.querySelectorAll('.target');
 let SourceItem;
 let tDiv;
 
-taskItems.forEach(item => {
-    item.addEventListener('dragstart', dragStart);
-});
+function addEventListeners() {
+    const taskItems = document.querySelectorAll('.item');
+    const taskTarget = document.querySelectorAll('.target');
 
-taskTarget.forEach(target => {
-    // target.addEventListener('dragenter', dragEnter);
-    target.addEventListener('dragover', dragOver);
-    target.addEventListener('dragleave', dragLeave);
-    target.addEventListener('drop', dragDrop);
-})
+    taskItems.forEach(item => {
+        item.addEventListener('dragstart', dragStart);
+    });
+
+    taskTarget.forEach(target => {
+        // target.addEventListener('dragenter', dragEnter);
+        target.addEventListener('dragover', dragOver);
+        target.addEventListener('dragleave', dragLeave);
+        target.addEventListener('drop', dragDrop);
+    });
+}
 
 function dragStart() {
     // console.log('drag Start', this);
@@ -64,7 +108,7 @@ function dragStart() {
 }
 
 // function dragEnter() {
-// console.log('drag Enter');
+//     console.log('drag Enter');
 // }
 
 function dragOver(e) {
@@ -87,5 +131,3 @@ function dragDrop() {
 }
 // *** End Drag n Drop
 
-// Initial load on page view
-loadProducts();

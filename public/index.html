@@ -15,43 +15,25 @@
 
     <!-- Form to add products -->
     <form id="productForm">
-        <input type="text" id="name" placeholder="Task Name" required>
-        <input type="number" id="price" step="0.01" placeholder="Status" required>
+        <input type="text" id="taskName" placeholder="Task Name" name="taskName" required>        
+        <input type="text" id="taskStatus" placeholder="Status" name="taskStatus" required>
+        <input type="text" id="taskDetails" placeholder="Details" name="taskDetails">
         <button type="submit">Add Task</button>
     </form>
 
     <div class="container">
+        
         <div id="TODO" class="target">
-            <span class="Title">To Dos</span>
-            <div draggable="true" class="item">19 - Take out the cans</div>
-            <div draggable="true" class="item">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dignissimos doloremque similique voluptas</div>
+            <span class="Title">To Dos</span>            
+            <!-- <div draggable="true" class="item">19 - Take out the cans</div>                         -->
         </div>
         <div id="DOING" class="target">
-            <span class="Title">Doing</span>
-            <div draggable="true" class="item">Wash your face</div>
-            <div draggable="true" class="item">Take out the paper</div>
+            <span class="Title">Doing</span>            
         </div>
         <div id="DONE" class="target">
-            <span class="Title">Done</span>
-            <div draggable="true" class="item">Comb your hair</div>
-            <div draggable="true" class="item">Take out the garbage</div>
+            <span class="Title">Done</span>            
         </div>
-    </div>
-    <br><br>
-    <!-- Table to show inventory -->
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Price</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody id="productTableBody">
-            <!-- Dynamic content goes here -->
-        </tbody>
-    </table>
+    </div>   
    
 </body>
 </html>
