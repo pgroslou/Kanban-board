@@ -15,6 +15,15 @@ input {
     padding: 8px;
     font-size: 1rem;
     border-radius: 4px;
+    width: 40ch;
+}
+
+#id {
+    width: 10ch;
+}
+
+textarea {
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 button {
@@ -46,33 +55,18 @@ span {
 }
 
 div .item {
+    display: grid;
+    grid-template-columns: 80% 20%;
     background-color: whitesmoke;
     font-size: 0.9rem;
+    justify-content: space-between;
+}
+
+.item div {
+    background-color: whitesmoke;
+    border: none;
 }
 
 .container .over {
     background-color: rgb(125, 151, 173);
-}
-
-
-
-button.delete-btn {
-    background: #dc3545;
-    padding: 4px 8px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th,
-td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: left;
-}
-
-th {
-    background-color: #f2f2f2;
 }

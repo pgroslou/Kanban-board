@@ -1,54 +1,73 @@
 const form = document.getElementById('productForm');
+let result;
 
 // Fetch and display products
 async function loadProducts() {
 
     const response = await fetch('/tasks');
-    const result = await response.json();
+    result = await response.json();
 
     const todoBody = document.getElementById('TODO');
     const doingBody = document.getElementById('DOING');
     const doneBody = document.getElementById('DONE');
 
-    const todos = result.data.filter(todo => todo.taskStatus === 'To Dos');
-    todoBody.innerHTML = '<span>To Dos</span>';
-
-    todos.forEach(task => {
-        const item = document.createElement('div');
-        item.textContent = task.taskName;
-        item.setAttribute('draggable', 'true');
-        item.classList.add('item');
-
-        todoBody.appendChild(item);
-    });
-
-    const doings = result.data.filter(todo => todo.taskStatus === 'Doing');
-    doingBody.innerHTML = '<span>Doing</span>';
-
-    doings.forEach(task => {
-        const item = document.createElement('div');
-        item.textContent = task.taskName;
-        item.setAttribute('draggable', 'true');
-        item.classList.add('item');
-
-        doingBody.appendChild(item);
-
-    });
-
-    const done = result.data.filter(todo => todo.taskStatus === 'Done');
-    doneBody.innerHTML = '<span>Done</span>';
-
-    done.forEach(task => {
-        const item = document.createElement('div');
-        item.textContent = task.taskName;
-        item.setAttribute('draggable', 'true');
-        item.classList.add('item');
-
-        doneBody.appendChild(item);
-    });
+    listTodos('TODO', todoBody);
+    listTodos('DOING', doingBody);
+    listTodos('DONE', doneBody);
 
     addEventListeners();
 }
+
+function listTodos(list, body) {
+
+    const todos = result.data.filter(todo => todo.taskStatus === list);
+    body.innerHTML = `<span>${list}</span>`;
+
+    todos.forEach(task => {
+        const item = document.createElement('div');
+        // item.textContent = task.taskName;
+        item.innerHTML = `<div>${task.taskName}</div> 
+        <div>
+        <i class="ph-bold ph-pencil" onclick="loadTask(${task.id})"></i>
+        <i class="ph-bold ph-x" onclick="deleteProduct(${task.id})"></i>
+        </div>`;
+        item.setAttribute('draggable', 'true');
+        item.setAttribute('data-id', task.id);
+        item.classList.add('item');
+
+        body.appendChild(item);
+    });
+}
+
+async function loadTask(id) {
+
+    const response = await fetch(`/task/${id}`);
+    const result = await response.json();
+
+    document.getElementById('id').value = result.data[0].id;
+    document.getElementById('taskName').value = result.data[0].taskName;
+    document.getElementById('taskStatus').value = result.data[0].taskStatus;
+    document.getElementById('taskDetails').value = result.data[0].taskDetails;
+}
+
+const btnUpdateTask = document.getElementById('updateTask');
+const submitter = document.querySelector("#submitter");
+
+btnUpdateTask.addEventListener('click', async (e) => {
+
+    e.preventDefault();
+    const formData = new FormData(form, submitter);
+    const id = formData.get('id');
+
+    await fetch(`/task/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id, taskName: formData.get('taskName'), taskStatus: formData.get('taskStatus'), taskDetails: formData.get('taskDetails') })
+    });
+
+    form.reset();
+    loadProducts();
+});
 
 // Add a new product
 form.addEventListener('submit', async (e) => {
@@ -64,10 +83,9 @@ form.addEventListener('submit', async (e) => {
     });
 
     form.reset();
+
     loadProducts();
 });
-
-
 
 // Delete a product
 async function deleteProduct(id) {
@@ -75,12 +93,7 @@ async function deleteProduct(id) {
     loadProducts();
 }
 
-// Initial load on page view
-async function listTasks() {
-    await loadProducts();
-}
-
-listTasks();
+loadProducts();
 
 // *** Start Drag n Drop
 let SourceItem;
@@ -102,8 +115,10 @@ function addEventListeners() {
     });
 }
 
+let taskID;
 function dragStart() {
-    // console.log('drag Start', this);
+    taskID = this.getAttribute('data-id');
+
     SourceItem = this;
 }
 
@@ -124,10 +139,25 @@ function dragLeave() {
 }
 
 function dragDrop() {
-    // console.log('drag Drop', tDiv);
+    // console.log('drag Drop', this.id);
+
     tDiv.appendChild(SourceItem);
+
+    updateTaskStatus(taskID, this.id);
+
     tDiv.classList.remove('over');
     SourceItem = null;
 }
-// *** End Drag n Drop
 
+async function updateTaskStatus(taskid, target) {
+
+    let url = `/taskstatus/${taskid}`;
+
+    await fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ taskStatus: target })
+    });
+}
+
+// *** End Drag n Drop

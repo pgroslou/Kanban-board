@@ -15,11 +15,21 @@
 
     <!-- Form to add products -->
     <form id="productForm">
-        <input type="text" id="taskName" placeholder="Task Name" name="taskName" required>        
-        <input type="text" id="taskStatus" placeholder="Status" name="taskStatus" required>
-        <input type="text" id="taskDetails" placeholder="Details" name="taskDetails">
-        <button type="submit">Add Task</button>
+        <input type="text" id="id" placeholder="ID" name="id">
+        <!-- <br/><br/>         -->
+        <input type="text" id="taskName" placeholder="Task Name" name="taskName" required>                
+         <SELECT id="taskStatus" name="taskStatus" required>
+            <option value="">Select Status...</option>
+            <OPTION value="TODO">TODO</OPTION>
+            <OPTION value="DOING">DOING</OPTION>
+            <OPTION value="DONE">DONE</OPTION>
+         </SELECT>
+         <!-- <br><br> -->
+        <!-- <input type="text" id="taskDetails" placeholder="Details" name="taskDetails"> -->
+        <button type="submit" id="submitter">Add Task</button>
+        <button type="button" id="updateTask">Update Task</button>
     </form>
+    <textarea form="productForm" ROWS="4" COLS="53" id="taskDetails" placeholder="Details" name="taskDetails"></textarea>
 
     <div class="container">
         
