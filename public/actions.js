@@ -21,7 +21,14 @@ async function loadProducts() {
 function listTodos(list, body) {
 
     const todos = result.data.filter(todo => todo.taskStatus === list);
-    body.innerHTML = `<span>${list}</span>`;
+
+    if (list === 'TODO') {
+        body.innerHTML = `<i class="ph-bold ph-list-dashes title-icon"></i><span>${list}s</span>`;
+    } else if (list === 'DOING') {
+        body.innerHTML = `<i class="ph-bold ph-clock title-icon"></i><span>${list}</span>`;
+    } else if (list === 'DONE') {
+        body.innerHTML = `<i class="ph-bold ph-check-fat title-icon"></i><span>${list}</span>`;
+    }
 
     todos.forEach(task => {
         const item = document.createElement('div');
@@ -29,7 +36,7 @@ function listTodos(list, body) {
         item.innerHTML = `<div>${task.taskName}</div> 
         <div>
         <i class="ph-bold ph-pencil" onclick="loadTask(${task.id})"></i>
-        <i class="ph-bold ph-x" onclick="deleteProduct(${task.id})"></i>
+        <i class="ph-bold ph-x" onclick="deleteTask(${task.id})"></i>
         </div>`;
         item.setAttribute('draggable', 'true');
         item.setAttribute('data-id', task.id);
@@ -65,8 +72,9 @@ btnUpdateTask.addEventListener('click', async (e) => {
         body: JSON.stringify({ id: id, taskName: formData.get('taskName'), taskStatus: formData.get('taskStatus'), taskDetails: formData.get('taskDetails') })
     });
 
-    form.reset();
+    cleartheForm();
     loadProducts();
+    ActionMsg('Task Updated Successfully!');
 });
 
 // Add a new product
@@ -82,15 +90,41 @@ form.addEventListener('submit', async (e) => {
         body: JSON.stringify({ taskName, taskStatus, taskDetails })
     });
 
-    form.reset();
-
+    cleartheForm();
     loadProducts();
+    ActionMsg('Task Added Successfully!');
 });
 
 // Delete a product
-async function deleteProduct(id) {
-    await fetch(`/tasks/${id}`, { method: 'DELETE' });
-    loadProducts();
+// async function deleteProduct(id) {
+//     await fetch(`/tasks/${id}`, { method: 'DELETE' });
+//     loadProducts();
+//     ActionMsg('Task Deleted Successfully!');
+// }
+
+function deleteTask(id) {
+
+    // const btnDel = document.getElementById("Mng-song-form-delete");
+    const modal = document.getElementById("delModal");
+    const btnYes = document.getElementById("btnDelYes");
+    const btnNo = document.getElementById("btnDelNo");
+    const delMsg = `Are you sure you want to Delete this task?`;
+    document.getElementById('delMsg').textContent = delMsg;
+
+    modal.showModal();
+
+    btnNo.addEventListener('click', () => {
+        modal.close();
+    });
+
+    btnYes.addEventListener('click', async (e) => {
+        await fetch(`/tasks/${id}`, { method: 'DELETE' });
+
+        modal.close();
+
+        loadProducts();
+        ActionMsg('Task Deleted!');
+    });
 }
 
 loadProducts();
@@ -159,5 +193,18 @@ async function updateTaskStatus(taskid, target) {
         body: JSON.stringify({ taskStatus: target })
     });
 }
-
 // *** End Drag n Drop
+
+function ActionMsg(msg) {
+    if (msg === '') {
+        document.getElementById('ActionMsg').textContent = ``;
+    } else {
+        document.getElementById('ActionMsg').textContent = `${msg}`;
+    }
+}
+
+// Clear the Form
+function cleartheForm() {
+    form.reset();
+    ActionMsg('');
+}

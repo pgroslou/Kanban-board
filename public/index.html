@@ -15,35 +15,33 @@
 
     <!-- Form to add products -->
     <form id="productForm">
-        <input type="text" id="id" placeholder="ID" name="id">
-        <!-- <br/><br/>         -->
+        <input type="text" id="id" placeholder="ID" name="id">        
         <input type="text" id="taskName" placeholder="Task Name" name="taskName" required>                
-         <SELECT id="taskStatus" name="taskStatus" required>
+        <SELECT id="taskStatus" name="taskStatus" required>
             <option value="">Select Status...</option>
             <OPTION value="TODO">TODO</OPTION>
             <OPTION value="DOING">DOING</OPTION>
             <OPTION value="DONE">DONE</OPTION>
-         </SELECT>
-         <!-- <br><br> -->
-        <!-- <input type="text" id="taskDetails" placeholder="Details" name="taskDetails"> -->
+        </SELECT>
         <button type="submit" id="submitter">Add Task</button>
         <button type="button" id="updateTask">Update Task</button>
+        <button type="button" id="clearForm" onclick="cleartheForm()">Clear Form</button>
     </form>
     <textarea form="productForm" ROWS="4" COLS="53" id="taskDetails" placeholder="Details" name="taskDetails"></textarea>
+    <span id="ActionMsg"></span>
 
-    <div class="container">
-        
-        <div id="TODO" class="target">
-            <span class="Title">To Dos</span>            
-            <!-- <div draggable="true" class="item">19 - Take out the cans</div>                         -->
-        </div>
-        <div id="DOING" class="target">
-            <span class="Title">Doing</span>            
-        </div>
-        <div id="DONE" class="target">
-            <span class="Title">Done</span>            
-        </div>
-    </div>   
+    <div class="container">        
+        <div id="TODO" class="target"></div>
+        <div id="DOING" class="target"></div>
+        <div id="DONE" class="target"></div>
+    </div>  
+    <dialog class="modal" id="delModal">
+          <img class="dialogImg" src="images\\Exclamation.png" />
+          <span><b>Delete Record</b></span><br/><br/>
+          <span id="delMsg"></span><br /><br/>
+          <button id="btnDelYes" class="formAction">Yes</button>
+          <button id="btnDelNo" class="formAction">No</button>
+    </dialog> 
    
 </body>
 </html>
