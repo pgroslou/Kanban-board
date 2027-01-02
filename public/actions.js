@@ -32,11 +32,10 @@ function listTodos(list, body) {
 
     todos.forEach(task => {
         const item = document.createElement('div');
-        // item.textContent = task.taskName;
+
         item.innerHTML = `<div>${task.taskName}</div> 
-        <div>
-        <i class="ph-bold ph-pencil" onclick="loadTask(${task.id})"></i>
-        <i class="ph-bold ph-x" onclick="deleteTask(${task.id})"></i>
+        <div>        
+            <i class="ph-bold ph-x" onclick="deleteTask(${task.id})"></i>
         </div>`;
         item.setAttribute('draggable', 'true');
         item.setAttribute('data-id', task.id);
@@ -95,16 +94,8 @@ form.addEventListener('submit', async (e) => {
     ActionMsg('Task Added Successfully!');
 });
 
-// Delete a product
-// async function deleteProduct(id) {
-//     await fetch(`/tasks/${id}`, { method: 'DELETE' });
-//     loadProducts();
-//     ActionMsg('Task Deleted Successfully!');
-// }
-
 function deleteTask(id) {
 
-    // const btnDel = document.getElementById("Mng-song-form-delete");
     const modal = document.getElementById("delModal");
     const btnYes = document.getElementById("btnDelYes");
     const btnNo = document.getElementById("btnDelNo");
@@ -132,6 +123,9 @@ loadProducts();
 // *** Start Drag n Drop
 let SourceItem;
 let tDiv;
+let prevItemId = 0;
+let pItem;
+let itemId;
 
 function addEventListeners() {
     const taskItems = document.querySelectorAll('.item');
@@ -139,6 +133,19 @@ function addEventListeners() {
 
     taskItems.forEach(item => {
         item.addEventListener('dragstart', dragStart);
+        item.addEventListener('mousedown', () => {
+            item.classList.toggle('selected');
+            itemId = item.getAttribute('data-id');
+
+            if (prevItemId !== itemId && prevItemId !== 0) {
+                pItem.classList.remove('selected');
+            }
+
+            prevItemId = itemId;
+            pItem = item;
+
+            loadTask(itemId);
+        });
     });
 
     taskTarget.forEach(target => {
@@ -180,6 +187,8 @@ function dragDrop() {
     updateTaskStatus(taskID, this.id);
 
     tDiv.classList.remove('over');
+    SourceItem.classList.remove('selected');
+    cleartheForm();
     SourceItem = null;
 }
 
